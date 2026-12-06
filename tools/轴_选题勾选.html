@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="../favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>轴 · 选题</title>
+<style>
+:root{
+  --bg:#0e0d0b; --card:#171613; --card2:#1c1a16; --line:#2c2820;
+  --gold:#c8a86b; --gold-dim:#8a744a; --txt:#e8e2d4; --sub:#938c7a;
+  --chip:#241f18;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+body{
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding:0 0 132px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:26px;font-weight:600;letter-spacing:.16em;margin:0 0 8px}
+h1 span{color:var(--gold)}
+.lead{color:var(--sub);font-size:13px;line-height:1.75;margin:0}
+.lead b{color:var(--txt);font-weight:500}
+
+.tools{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:16px 0 4px;
+}
+button{
+  font:inherit;font-size:13px;color:var(--txt);background:var(--card2);
+  border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer;
+}
+button:active{background:#29251c}
+button.gold{border-color:var(--gold-dim);color:var(--gold)}
+.mode{
+  margin-left:auto;display:flex;align-items:center;gap:7px;
+  font-size:13px;color:var(--sub);white-space:nowrap;
+}
+.mode input{width:17px;height:17px;accent-color:var(--gold)}
+
+.group{margin-top:26px}
+.ghead{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.gname{font-size:17px;font-weight:600;letter-spacing:.08em}
+.gcount{font-size:12px;color:var(--gold-dim);font-variant-numeric:tabular-nums}
+.gnote{font-size:12px;color:var(--sub);margin:0 0 10px;line-height:1.6}
+
+.item{
+  position:relative;display:block;margin:0 0 8px;padding:12px 14px 12px 44px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  cursor:pointer;transition:border-color .15s,background .15s;
+}
+.item:active{background:#201d17}
+.item input{position:absolute;left:14px;top:15px;width:19px;height:19px;accent-color:var(--gold)}
+.item.on{border-color:var(--gold-dim);background:var(--card2)}
+.item.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--gold);border-radius:2px}
+.itop{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline;margin-bottom:3px}
+.yr{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.ev{font-size:14px;font-weight:500}
+.star{font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);border-radius:4px;padding:0 5px;line-height:17px}
+.q{font-size:14px;color:#f0e8d6;line-height:1.6;margin:3px 0 2px}
+.src{font-size:12px;color:var(--sub);line-height:1.55}
+.chip{
+  display:inline-block;font-size:11px;color:var(--gold-dim);background:var(--chip);
+  border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px;
+}
+
+.free{margin-top:28px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.free label{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+textarea{
+  width:100%;min-height:76px;resize:vertical;font:inherit;font-size:14px;
+  color:var(--txt);background:#100f0c;border:1px solid var(--line);
+  border-radius:8px;padding:10px;outline:none;
+}
+textarea:focus{border-color:var(--gold-dim)}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:9;
+  background:rgba(14,13,11,.96);border-top:1px solid var(--line);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(8px);
+}
+.barin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.binfo{font-size:13px;color:var(--sub);flex:1;line-height:1.4}
+.binfo b{color:var(--gold);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.confirm{
+  background:var(--gold);color:#14110b;border:none;border-radius:9px;
+  font-size:15px;font-weight:600;padding:12px 20px;white-space:nowrap;
+}
+.confirm:active{background:#b89a5d}
+
+.sheet{
+  position:fixed;inset:0;z-index:20;background:rgba(6,6,5,.96);
+  overflow-y:auto;padding:26px 16px calc(40px + env(safe-area-inset-bottom));
+  display:none;
+}
+.sheet.show{display:block}
+.sheetin{max-width:760px;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sh h2{font-size:21px;margin:0;font-weight:600;letter-spacing:.1em}
+.sh span{font-size:13px;color:var(--sub)}
+.hint{font-size:13px;color:var(--sub);line-height:1.75;margin:0 0 18px}
+.hint b{color:var(--gold);font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.box h3{font-size:13px;color:var(--sub);font-weight:500;margin:0 0 8px;letter-spacing:.06em}
+.code{
+  width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--gold);background:#100f0c;border:1px solid var(--line);border-radius:8px;
+  padding:10px;min-height:54px;resize:vertical;outline:none;
+}
+.list{
+  width:100%;font:13px/1.7 -apple-system,"PingFang SC",sans-serif;
+  color:var(--txt);background:#100f0c;border:1px solid var(--line);border-radius:8px;
+  padding:10px;min-height:180px;resize:vertical;outline:none;
+}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.foot{font-size:12px;color:var(--sub);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>轴 · <span>选题</span></h1>
+  <p class="lead">16 个时期 ×5 条，另加<b>「毛泽东诗词」专组 13 条</b>（12 首词＋「重庆谈判」单独事件）与备选池 4 条，共 97 张卡。<b>点上就算选中，可多选、可取消</b>；★ 是首推，《沁园春·雪》创作与重庆谈判刊布两条都设为推荐，点「全选推荐」会一并带上。底部打勾生成短码，粘回对话发我即可。本版新增了 R2，旧的临时勾选会自动顺延，补充框里的文字保留。</p>
+</header>
+
+<div class="tools">
+  <button class="gold" id="btnRec">全选推荐</button>
+  <button id="btnClear">清空</button>
+  <label class="mode"><input type="checkbox" id="single"> 每组只留 1 条</label>
+</div>
+
+<div id="groups"></div>
+
+<div class="free">
+  <label for="free">想换掉哪条、想加哪条，写在这里（会一起附进结果）</label>
+  <textarea id="free" placeholder="例：汉朝只留张骞；毛诗专组全要；1949 改用「人间正道是沧桑」"></textarea>
+</div>
+</div>
+
+<div class="bar"><div class="barin">
+  <div class="binfo">已选 <b id="cnt">0</b> 条 · <span id="gcnt">0</span>/<span id="gtotal">18</span> 组</div>
+  <button class="confirm" id="btnOK">确认选择 ✓</button>
+</div></div>
+
+<div class="sheet" id="sheet"><div class="sheetin">
+  <div class="sh"><h2>选择结果</h2><span id="shSub"></span></div>
+  <p class="hint">把下面的 <b>短码</b> 复制、粘回对话发我即可；想看清楚就复制清单。页面不会自动发给我，<b>需要你粘一下</b>。</p>
+
+  <div class="box">
+    <h3>短码（推荐，最省事）</h3>
+    <textarea class="code" id="outCode" readonly></textarea>
+  </div>
+  <div class="box">
+    <h3>可读清单</h3>
+    <textarea class="list" id="outList" readonly></textarea>
+  </div>
+  <div class="row">
+    <button class="gold" id="cpCode">复制短码</button>
+    <button id="cpList">复制清单</button>
+    <button id="dl">下载 .txt</button>
+    <button id="back">返回修改</button>
+  </div>
+  <p class="foot">选择已存在本机，刷新页面不会丢。改主意随时回来重勾。</p>
+</div></div>
+
+<script>
+const L={real:"当代实物",hist:"正史载语",topic:"史题",poem:"后世咏史",doubt:"署名存疑",slogan:"口号",doc:"文献",late:"后出",mao:"本人诗词",evt:"事件·文献"};
+const D=[
+{k:"A",name:"上古三代",note:"前 841 年以前为推定年，不进轴。",items:[
+ {y:"前1046",e:"牧野之战，商亡周立",q:"武王征商，唯甲子朝",s:"利簋铭，西周早期青铜器",l:"real",star:1},
+ {y:"前841",e:"国人暴动，厉王奔彘，共和行政",q:"共和元年",s:"《史记·十二诸侯年表》，中国史确切纪年之始",l:"hist"},
+ {y:"西周",e:"分封、宗法",q:"溥天之下，莫非王土；率土之滨，莫非王臣",s:"《诗经·小雅·北山》",l:"doc"},
+ {y:"约前1600",e:"商汤灭夏",q:"殷鉴不远，在夏后之世",s:"《诗经·大雅·荡》，周人咏殷，非商代实录",l:"poem"},
+ {y:"前771",e:"犬戎破镐京",q:"赫赫宗周，褒姒灭之",s:"《诗经·小雅·正月》，周人诗",l:"doc"}]},
+{k:"B",name:"春秋",note:"",items:[
+ {y:"前551",e:"孔子生于鲁",q:"孔子生鲁昌平乡陬邑",s:"《史记·孔子世家》",l:"hist",star:1},
+ {y:"前770",e:"平王东迁",q:"彼黍离离，彼稷之苗",s:"《诗经·王风·黍离》，周大夫过故宗庙",l:"doc"},
+ {y:"前632",e:"城濮之战，晋文公称霸",q:"退避三舍",s:"《左传·僖公二十三年》，史传载语",l:"hist"},
+ {y:"春秋末",e:"苛政",q:"苛政猛于虎",s:"《礼记·檀弓下》",l:"doc"},
+ {y:"前473",e:"越灭吴",q:"卧薪尝胆",s:"事见《史记·越王勾践世家》；「卧薪」二字晚出",l:"late"}]},
+{k:"C",name:"战国",note:"",items:[
+ {y:"前356",e:"商鞅变法，废井田、行县制",q:"治世不一道，便国不法古",s:"《史记·商君列传》／《商君书·更法》",l:"hist",star:1},
+ {y:"前403",e:"三家分晋",q:"初命晋大夫魏斯、赵籍、韩虔为诸侯",s:"《资治通鉴》开篇，史传载语",l:"hist"},
+ {y:"前307",e:"赵武灵王胡服骑射",q:"胡服骑射",s:"《史记·赵世家》，史题",l:"topic"},
+ {y:"前260",e:"长平之战",q:"纸上谈兵",s:"后世成语；《史记·廉颇蔺相如列传》载赵括事",l:"late"},
+ {y:"前227",e:"荆轲西入秦",q:"风萧萧兮易水寒，壮士一去兮不复还",s:"《史记·刺客列传》",l:"hist"}]},
+{k:"D",name:"秦",note:"你打字那个是「六王毕，四海一」，杜牧原文，非「六国毕」。",items:[
+ {y:"前221",e:"灭六国、称皇帝、废分封",q:"六王毕，四海一",s:"杜牧《阿房宫赋》，唐人咏秦，非实录",l:"poem",star:1},
+ {y:"前221",e:"书同文、车同轨",q:"一法度衡石丈尺，车同轨，书同文字",s:"《史记·秦始皇本纪》",l:"hist"},
+ {y:"前209",e:"大泽乡揭竿",q:"王侯将相宁有种乎",s:"《史记·陈涉世家》",l:"hist"},
+ {y:"秦末",e:"天下怨秦",q:"天下苦秦久矣",s:"《史记·陈涉世家》",l:"hist"},
+ {y:"前213",e:"焚书",q:"坑灰未冷山东乱，刘项原来不读书",s:"章碣《焚书坑》，唐咏史",l:"poem"}]},
+{k:"E",name:"汉",note:"按你的意思，西汉东汉不拆，合并为一段。",items:[
+ {y:"前138",e:"张骞首使西域",q:"然张骞凿空",s:"《史记·大宛列传》",l:"hist",star:1},
+ {y:"前202",e:"刘邦称帝",q:"大风起兮云飞扬，威加海内兮归故乡",s:"《史记·高祖本纪》载《大风歌》",l:"hist"},
+ {y:"前119",e:"霍去病击匈奴",q:"匈奴未灭，无以家为也",s:"《史记·卫将军骠骑列传》原文；流行语作「何以家为」",l:"hist"},
+ {y:"前36",e:"陈汤灭郅支",q:"明犯强汉者，虽远必诛",s:"《汉书·陈汤传》上疏",l:"hist"},
+ {y:"105",e:"蔡伦奏上造纸法",q:"用树肤、麻头及敝布、鱼网以为纸",s:"《后汉书·蔡伦传》",l:"hist"}]},
+{k:"F",name:"三国",note:"",items:[
+ {y:"208",e:"赤壁、乌林火攻",q:"谈笑间，樯橹灰飞烟灭",s:"苏轼《念奴娇·赤壁怀古》，宋词咏其事",l:"poem",star:1},
+ {y:"207",e:"三顾茅庐",q:"三顾臣于草庐之中",s:"诸葛亮《出师表》",l:"doc"},
+ {y:"建安",e:"曹操",q:"老骥伏枥，志在千里；烈士暮年，壮心不已",s:"曹操《龟虽寿》",l:"doc"},
+ {y:"234",e:"诸葛亮卒于五丈原",q:"出师未捷身先死，长使英雄泪满襟",s:"杜甫《蜀相》，唐诗咏其事",l:"poem"},
+ {y:"280",e:"晋灭吴，三国归晋",q:"王濬楼船下益州，金陵王气黯然收",s:"刘禹锡《西塞山怀古》，唐咏史",l:"poem"}]},
+{k:"G",name:"魏晋南北朝",note:"",items:[
+ {y:"383",e:"淝水之战",q:"闻风声鹤唳，皆以为王师已至",s:"《晋书·谢玄传》",l:"hist",star:1},
+ {y:"260",e:"曹髦讨司马昭",q:"司马昭之心，路人所知也",s:"《三国志·魏书》裴注引《汉晋春秋》",l:"hist"},
+ {y:"317",e:"衣冠南渡",q:"风景不殊，正自有山河之异",s:"《世说新语·言语》新亭对泣",l:"doc"},
+ {y:"北朝",e:"敕勒川",q:"天苍苍，野茫茫，风吹草低见牛羊",s:"《敕勒歌》，《乐府诗集》",l:"doc"},
+ {y:"东晋",e:"陶渊明归田",q:"采菊东篱下，悠然见南山",s:"《饮酒》其五",l:"doc"}]},
+{k:"H",name:"隋",note:"",items:[
+ {y:"589",e:"隋军入建康，陈亡，南北复一统",q:"隋灭陈，天下复一统",s:"史题，据《隋书·高祖纪》",l:"topic",star:1},
+ {y:"605",e:"始设进士科",q:"进士科",s:"史题，据《隋书·炀帝纪》《通典·选举》",l:"topic"},
+ {y:"605起",e:"大运河",q:"尽道隋亡为此河，至今千里赖通波",s:"皮日休《汴河怀古》，唐咏史",l:"poem"},
+ {y:"617",e:"李密檄洛州",q:"罄南山之竹，书罪未穷；决东海之波，流恶难尽",s:"祖君彦《为李密檄洛州文》；《旧唐书·李密传》作「书罪无穷」",l:"doc"},
+ {y:"618",e:"江都之变",q:"好头颈，谁当斫之",s:"《资治通鉴》卷一八五载炀帝语",l:"hist"}]},
+{k:"I",name:"唐",note:"",items:[
+ {y:"755",e:"安禄山起兵范阳",q:"渔阳鼙鼓动地来，惊破霓裳羽衣曲",s:"白居易《长恨歌》，唐诗咏其事",l:"poem",star:1},
+ {y:"754",e:"杜甫自京赴奉先",q:"朱门酒肉臭，路有冻死骨",s:"杜甫《自京赴奉先县咏怀五百字》",l:"doc"},
+ {y:"开元",e:"开元全盛",q:"忆昔开元全盛日，小邑犹藏万家室",s:"杜甫《忆昔》其二",l:"doc"},
+ {y:"贞观",e:"贞观君臣",q:"以铜为镜，可以正衣冠；以古为镜，可以知兴替；以人为镜，可以明得失",s:"《贞观政要·任贤》唐太宗语",l:"hist"},
+ {y:"880",e:"黄巢入长安",q:"冲天香阵透长安，满城尽带黄金甲",s:"黄巢《不第后赋菊》",l:"doc"}]},
+{k:"J",name:"五代十国",note:"",items:[
+ {y:"936",e:"石敬瑭割燕云十六州",q:"燕云十六州",s:"《旧五代史·晋高祖纪》，史题",l:"topic",star:1},
+ {y:"907",e:"朱温代唐",q:"朱温代唐",s:"史题，据《旧五代史·梁太祖纪》",l:"topic"},
+ {y:"后晋",e:"安重荣",q:"天子宁有种邪？兵强马壮者为之尔",s:"《新五代史·安重荣传》",l:"hist"},
+ {y:"975",e:"南唐亡，李煜入宋",q:"问君能有几多愁？恰似一江春水向东流",s:"李煜《虞美人》",l:"doc"},
+ {y:"965",e:"后蜀亡",q:"十四万人齐解甲，更无一个是男儿",s:"《述国亡诗》，花蕊夫人署名存疑",l:"doubt"}]},
+{k:"K",name:"宋（辽金西夏并立）",note:"",items:[
+ {y:"1127",e:"靖康之变，二帝北掳",q:"靖康耻，犹未雪；臣子恨，何时灭",s:"《满江红》，作者有争议，项目已标存疑",l:"doubt",star:1},
+ {y:"960",e:"陈桥黄袍加身",q:"黄袍加身",s:"史题，据《宋史·太祖纪》",l:"topic"},
+ {y:"1046",e:"范仲淹作《岳阳楼记》",q:"先天下之忧而忧，后天下之乐而乐",s:"范仲淹《岳阳楼记》",l:"doc"},
+ {y:"1210",e:"陆游临终",q:"王师北定中原日，家祭无忘告乃翁",s:"陆游《示儿》",l:"doc"},
+ {y:"1279",e:"崖山，宋亡",q:"人生自古谁无死，留取丹心照汗青",s:"文天祥《过零丁洋》",l:"doc"}]},
+{k:"L",name:"元",note:"",items:[
+ {y:"1206",e:"斡难河源忽里勒台，尊成吉思汗",q:"斡难河源，铁木真称汗",s:"《元朝秘史》明译本／史题",l:"topic",star:1},
+ {y:"1271",e:"建国号",q:"可建国号曰大元，盖取《易》「乾元」之义",s:"《元史·世祖纪》建国号诏",l:"hist"},
+ {y:"1329",e:"关中大旱，张养浩赴任",q:"兴，百姓苦；亡，百姓苦",s:"张养浩《山坡羊·潼关怀古》",l:"doc"},
+ {y:"1351",e:"贾鲁治河、红巾起",q:"石人一只眼，挑动黄河天下反",s:"元末童谣，《元史·五行志》系民谣",l:"slogan"},
+ {y:"元末",e:"民怨",q:"堂堂大元，奸佞专权",s:"《醉太平》小令，《南村辍耕录》载",l:"doc"}]},
+{k:"M",name:"明",note:"",items:[
+ {y:"1405",e:"郑和首下西洋",q:"郑和首下西洋",s:"史题，据《明史·郑和传》",l:"topic",star:1},
+ {y:"1449后",e:"土木之变后于谦守京",q:"粉骨碎身浑不怕，要留清白在人间",s:"于谦《石灰吟》，有「粉身碎骨／全不怕」异文",l:"doc"},
+ {y:"1363",e:"鄱阳湖战后",q:"杀尽江南百万兵，腰间宝剑血犹腥",s:"《不惹庵示僧》，明中期始载，署名存疑",l:"doubt"},
+ {y:"1560s",e:"戚继光抗倭",q:"封侯非我意，但愿海波平",s:"戚继光《韬钤深处》",l:"doc"},
+ {y:"1644",e:"李自成入京，崇祯自缢",q:"甲申之变",s:"史题，据《明史·庄烈帝纪》",l:"topic"}]},
+{k:"N",name:"清",note:"",items:[
+ {y:"1839",e:"虎门销烟",q:"苟利国家生死以，岂因祸福避趋之",s:"林则徐《赴戍登程口占示家人》，1842 赴伊犁时作，非销烟当日",l:"doc",star:1},
+ {y:"清初",e:"顾炎武",q:"保天下者，匹夫之贱，与有责焉耳矣",s:"《日知录·正始》；「天下兴亡，匹夫有责」是梁启超后来概括，非原句",l:"doc"},
+ {y:"1839",e:"龚自珍",q:"我劝天公重抖擞，不拘一格降人才",s:"龚自珍《己亥杂诗》",l:"doc"},
+ {y:"1898",e:"谭嗣同就义",q:"我自横刀向天笑，去留肝胆两昆仑",s:"《狱中题壁》通行本",l:"doc"},
+ {y:"1912",e:"清帝退位",q:"予亦何忍因一姓之尊荣，拂兆民之好恶",s:"《清帝逊位诏书》",l:"hist"}]},
+{k:"O",name:"民国",note:"",items:[
+ {y:"1919",e:"五四",q:"外争主权，内除国贼",s:"五四传单口号，1919-5-4",l:"slogan",star:1},
+ {y:"1918",e:"李大钊",q:"试看将来的环球，必是赤旗的世界",s:"《Bolshevism 的胜利》",l:"doc"},
+ {y:"1935",e:"《义勇军进行曲》",q:"中华民族到了最危险的时候",s:"田汉词",l:"doc"},
+ {y:"1937",e:"庐山谈话，全面抗战",q:"地无分南北，年无分老幼，无论何人，皆有守土抗战之责任",s:"1937-7-17 庐山谈话",l:"hist"},
+ {y:"1944",e:"知识青年从军",q:"一寸山河一寸血，十万青年十万军",s:"抗战从军口号",l:"slogan"}]},
+{k:"P",name:"共和国",note:"1949 那句出自 9-21 政协开幕词，不是 10-1 天安门上说的。",items:[
+ {y:"1949",e:"开国",q:"占人类总数四分之一的中国人从此站立起来了",s:"毛泽东《中国人民站起来了》，1949-9-21 政协开幕词",l:"hist",star:1},
+ {y:"1977",e:"恢复高考",q:"尊重知识，尊重人才",s:"邓小平 1977-5-24 谈话篇名",l:"hist"},
+ {y:"1978",e:"真理标准讨论",q:"实践是检验真理的唯一标准",s:"《光明日报》1978-5-11 特约评论员文章",l:"doc"},
+ {y:"1992",e:"南方谈话",q:"发展才是硬道理",s:"邓小平《在武昌、深圳、珠海、上海等地的谈话要点》",l:"hist"},
+ {y:"2008",e:"北京奥运",q:"同一个世界，同一个梦想",s:"北京奥运会口号",l:"slogan"}]},
+{k:"R",name:"毛泽东诗词 · 专组",note:"全部是当事人自作，不是后人咏史；按创作年落轴，跨民国与共和国两段。R2 把「重庆谈判」单列为事件：1936 年作词、1945 年谈判期间抄赠、1945-11-14 重庆刊布、1957 年正式发表，是四个不同时间点，出处各自标明。",items:[
+ {y:"1936-2",e:"陕北清涧袁家沟作《沁园春·雪》",q:"北国风光，千里冰封，万里雪飘",s:"毛泽东《沁园春·雪》；《毛泽东年谱》记 1936 年 2 月上旬遇大雪而作，陕北清涧袁家沟东征前夕；1957-1《诗刊》正式发表；手迹有「原驰腊象／原驱腊象」「看长城内外」等异文，1958 年印本定为「蜡象」",l:"mao",star:1},
+ {y:"1945 / 11-14",e:"重庆谈判，《沁园春·雪》抄赠柳亚子，山城轰动",q:"数风流人物，还看今朝",s:"毛泽东《沁园春·雪》结句；1945 重庆谈判期间应柳亚子索句手书相赠；柳亚子和词先刊《新华日报》，吴祖光在重庆《新民报·晚刊》副刊首发毛词，1945-11-14 见报，山城争相传诵；柳亚子跋称「叹为中国有词以来第一作手」；据人民网《袁家沟：〈沁园春·雪〉诞生地》、新华网《〈沁园春·雪〉发表的前前后后》、人民网《纵横捭阖：欲与天公试比高》",l:"evt",star:1},
+ {y:"1925",e:"《沁园春·长沙》，橘子洲头",q:"问苍茫大地，谁主沉浮",s:"毛泽东《沁园春·长沙》，1925 秋；下阕「到中流击水，浪遏飞舟」",l:"mao"},
+ {y:"1927",e:"《菩萨蛮·黄鹤楼》，革命危急关头",q:"烟雨莽苍苍，龟蛇锁大江",s:"毛泽东《菩萨蛮·黄鹤楼》，1927 春武汉，中共五大前后；末句通行本「把酒酹滔滔，心潮逐浪高」，「酹」字 1957 年后据读者来信改定",l:"mao"},
+ {y:"1928",e:"黄洋界保卫战后作《西江月·井冈山》",q:"敌军围困万千重，我自岿然不动",s:"毛泽东《西江月·井冈山》，1928 秋；结句「黄洋界上炮声隆，报道敌军宵遁」",l:"mao"},
+ {y:"1935-2",e:"二渡赤水克娄山关，遵义会议后首胜",q:"雄关漫道真如铁，而今迈步从头越",s:"毛泽东《忆秦娥·娄山关》，1935-2；结句「苍山如海，残阳如血」",l:"mao"},
+ {y:"1935-9",e:"突破腊子口、过岷山，长征将胜",q:"红军不怕远征难，万水千山只等闲",s:"毛泽东《七律·长征》；结句「更喜岷山千里雪，三军过后尽开颜」",l:"mao"},
+ {y:"1935-10",e:"登六盘山，长征目的地在望",q:"不到长城非好汉，屈指行程二万",s:"毛泽东《清平乐·六盘山》，1935-10；下阕「今日长缨在手，何时缚住苍龙」",l:"mao"},
+ {y:"1935-10",e:"登岷山远望昆仑",q:"太平世界，环球同此凉热",s:"毛泽东《念奴娇·昆仑》，1935-10；作者自注主题为反对帝国主义；首刊《诗刊》1957-1，初作「留中国」，1963 年版改「还东国」",l:"mao"},
+ {y:"1949-4",e:"渡江战役，解放军占领南京",q:"天翻地覆慨而慷",s:"毛泽东《七律·人民解放军占领南京》，1949-4；另句「人间正道是沧桑」。原备选池此条已并入本组，轴上现用即此句",l:"mao"},
+ {y:"1954",e:"北戴河迎潮搏浪后",q:"萧瑟秋风今又是，换了人间",s:"毛泽东《浪淘沙·北戴河》，1954；上阕「大雨落幽燕，白浪滔天，秦皇岛外打鱼船」",l:"mao"},
+ {y:"1956",e:"横渡长江，武汉长江大桥建设中",q:"一桥飞架南北，天堑变通途",s:"毛泽东《水调歌头·游泳》，1956；同阕「不管风吹浪打，胜似闲庭信步」",l:"mao"},
+ {y:"1961-12",e:"读陆游咏梅词，反其意而用之",q:"待到山花烂漫时，她在丛中笑",s:"毛泽东《卜算子·咏梅》，1961-12；1961-12-27 批给中央工作会议传阅，附陆游原词并加注",l:"mao"}]},
+{k:"X",name:"备选池",note:"上轮提到、没放进正表的几条，也可以勾。毛诗已全部移入专组，此处不再重复。",items:[
+ {y:"盛唐",e:"万国来朝",q:"九天阊阖开宫殿，万国衣冠拜冕旒",s:"王维《和贾舍人早朝大明宫之作》",l:"doc"},
+ {y:"1069",e:"王安石变法",q:"爆竹声中一岁除，春风送暖入屠苏",s:"王安石《元日》",l:"doc"},
+ {y:"1895",e:"甲午割台",q:"四万万人齐下泪，天涯何处是神州",s:"谭嗣同《有感一章》",l:"doc"},
+ {y:"1903",e:"清末，鲁迅留学日本时题照",q:"寄意寒星荃不察，我以我血荐轩辕",s:"鲁迅《自题小像》，1903 前后，本人诗作",l:"doc"}]}
+];
+
+const KEY='axis_pick_v3';
+let state={sel:{},single:false,free:''};
+try{
+  const o=JSON.parse(localStorage.getItem(KEY));
+  if(o&&o.sel){state=Object.assign(state,o)}
+  else{
+    const v2=JSON.parse(localStorage.getItem('axis_pick_v2')||'{}');
+    if(v2&&v2.sel){
+      state.single=!!v2.single;state.free=v2.free||'';state.sel=Object.assign({},v2.sel);
+      if(Array.isArray(state.sel.R))state.sel.R=state.sel.R.map(i=>i>=2?i+1:i).filter(i=>i<=13);
+    }else{
+      const v1=JSON.parse(localStorage.getItem('axis_pick_v1')||'{}');
+      state.free=v1.free||'';state.single=!!v1.single;
+    }
+  }
+}catch(e){}
+const byKey={};D.forEach(g=>byKey[g.k]=g);
+
+function render(){
+  const host=document.getElementById('groups');host.innerHTML='';
+  D.forEach(g=>{
+    const sec=document.createElement('section');sec.className='group';
+    const picked=(state.sel[g.k]||[]).length;
+    sec.innerHTML=`<div class="ghead"><span class="gname">${g.name}</span><span class="gcount" data-c="${g.k}">${picked}/${g.items.length}</span></div>`
+      +(g.note?`<p class="gnote">${g.note}</p>`:'');
+    g.items.forEach((it,i)=>{
+      const id=g.k+(i+1);
+      const on=(state.sel[g.k]||[]).includes(i+1);
+      const lab=document.createElement('label');lab.className='item'+(on?' on':'');
+      lab.innerHTML=`<input type="checkbox" data-k="${g.k}" data-i="${i+1}" ${on?'checked':''}>`
+        +`<div class="itop"><span class="yr">${it.y}</span><span class="ev">${it.e}</span>${it.star?'<span class="star">★ 推荐</span>':''}</div>`
+        +`<div class="q">「${it.q}」</div>`
+        +`<div class="src"><span class="chip">${L[it.l]||''}</span>${it.s}</div>`;
+      sec.appendChild(lab);
+    });
+    host.appendChild(sec);
+  });
+  document.getElementById('single').checked=!!state.single;
+  document.getElementById('free').value=state.free||'';
+  count();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function count(){
+  let n=0,gs=0;
+  D.forEach(g=>{const a=state.sel[g.k]||[];n+=a.length;if(a.length)gs++;
+    const c=document.querySelector(`[data-c="${g.k}"]`);if(c)c.textContent=a.length+'/'+g.items.length;});
+  document.getElementById('cnt').textContent=n;
+  document.getElementById('gcnt').textContent=gs;
+  document.getElementById('gtotal').textContent=D.length;
+}
+render();
+
+document.getElementById('groups').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='checkbox')return;
+  const k=t.dataset.k,i=+t.dataset.i;let a=state.sel[k]||[];
+  if(state.single){
+    a=t.checked?[i]:[];
+    document.querySelectorAll(`input[data-k="${k}"]`).forEach(x=>{x.checked=(+x.dataset.i===i)&&t.checked});
+  }else{
+    a=t.checked?[...new Set([...a,i])].sort((x,y)=>x-y):a.filter(x=>x!==i);
+  }
+  state.sel[k]=a;save();render();
+});
+document.getElementById('single').addEventListener('change',e=>{
+  state.single=e.target.checked;
+  if(state.single){Object.keys(state.sel).forEach(k=>{if(state.sel[k].length>1)state.sel[k]=[state.sel[k][0]]});}
+  save();render();
+});
+document.getElementById('btnRec').onclick=()=>{
+  D.forEach(g=>{const a=[];g.items.forEach((x,i)=>{if(x.star)a.push(i+1)});if(a.length)state.sel[g.k]=a});
+  save();render();
+};
+document.getElementById('btnClear').onclick=()=>{state.sel={};save();render()};
+document.getElementById('free').addEventListener('input',e=>{state.free=e.target.value;save()});
+
+function build(){
+  let n=0,gs=0;const codes=[],lines=[];
+  D.forEach(g=>{
+    const a=(state.sel[g.k]||[]).slice().sort((x,y)=>x-y);if(!a.length)return;
+    gs++;n+=a.length;codes.push(g.k+':'+a.join(','));
+    lines.push('【'+g.name+'】');
+    a.forEach(i=>{const it=g.items[i-1];lines.push('  · '+it.y+' '+it.e);lines.push('    「'+it.q+'」— '+it.s+'（'+(L[it.l]||'')+'）')});
+    lines.push('');
+  });
+  const code=codes.join(' | ')||'（未选）';
+  const list=lines.join('\n')
+    +`共 ${gs} 组 / ${n} 条`+(state.single?'（每组只留 1 条）':'')
+    +(state.free&&state.free.trim()?'\n\n补充：\n'+state.free.trim():'')
+    +'\n\n（短码：'+code+'）';
+  return {code,list,n,gs};
+}
+document.getElementById('btnOK').onclick=()=>{
+  const r=build();
+  document.getElementById('outCode').value=r.code;
+  document.getElementById('outList').value=r.list;
+  document.getElementById('shSub').textContent=r.gs+' 组 / '+r.n+' 条';
+  document.getElementById('sheet').classList.add('show');
+  window.scrollTo(0,0);
+};
+document.getElementById('back').onclick=()=>document.getElementById('sheet').classList.remove('show');
+function copy(id){
+  const el=document.getElementById(id);el.removeAttribute('readonly');el.select();el.setSelectionRange(0,99999);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  el.setAttribute('readonly','');
+  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(el.value).catch(()=>{})}
+  const b=id==='outCode'?document.getElementById('cpCode'):document.getElementById('cpList');
+  const t=b.textContent;b.textContent='已复制 ✓';setTimeout(()=>b.textContent=t,1400);
+}
+document.getElementById('cpCode').onclick=()=>copy('outCode');
+document.getElementById('cpList').onclick=()=>copy('outList');
+document.getElementById('dl').onclick=()=>{
+  const r=build();const blob=new Blob([r.list],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='轴_选题结果.txt';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="icon" href="../favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>轴 · 西方选题</title>
+<style>
+:root{
+  --bg:#0b0e14; --card:#141924; --card2:#1a2130; --line:#2a3448;
+  --gold:#8fb2d9; --gold-dim:#5c7fa8; --txt:#e4ebf4; --sub:#8b9bb0; --chip:#1e2838;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+body{font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:0 0 132px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+h1{font-size:26px;font-weight:600;letter-spacing:.16em;margin:0 0 8px}
+h1 span{color:var(--gold)}
+.lead{color:var(--sub);font-size:13px;line-height:1.75;margin:0}
+.lead b{color:var(--txt);font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 0 4px}
+button{font:inherit;font-size:13px;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}
+button:active{background:#232d40}
+button.gold{border-color:var(--gold-dim);color:var(--gold)}
+.mode{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--sub);white-space:nowrap}
+.mode input{width:17px;height:17px;accent-color:var(--gold)}
+.group{margin-top:26px}
+.ghead{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.gname{font-size:17px;font-weight:600;letter-spacing:.08em}
+.gcount{font-size:12px;color:var(--gold-dim);font-variant-numeric:tabular-nums}
+.gnote{font-size:12px;color:var(--sub);margin:0 0 10px;line-height:1.6}
+.item{position:relative;display:block;margin:0 0 8px;padding:12px 14px 12px 44px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s}
+.item:active{background:#1e2737}
+.item input{position:absolute;left:14px;top:15px;width:19px;height:19px;accent-color:var(--gold)}
+.item.on{border-color:var(--gold-dim);background:var(--card2)}
+.item.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--gold);border-radius:2px}
+.itop{display:flex;flex-wrap:wrap;gap:7px;align-items:baseline;margin-bottom:3px}
+.yr{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.ev{font-size:14px;font-weight:500}
+.star{font-size:11px;color:var(--gold);border:1px solid var(--gold-dim);border-radius:4px;padding:0 5px;line-height:17px}
+.q{font-size:14px;color:#eef4fb;line-height:1.6;margin:3px 0 2px}
+.src{font-size:12px;color:var(--sub);line-height:1.55}
+.chip{display:inline-block;font-size:11px;color:var(--gold-dim);background:var(--chip);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.free{margin-top:28px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.free label{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
+textarea{width:100%;min-height:76px;resize:vertical;font:inherit;font-size:14px;color:var(--txt);background:#0d121b;border:1px solid var(--line);border-radius:8px;padding:10px;outline:none}
+textarea:focus{border-color:var(--gold-dim)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(11,14,20,.96);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(8px)}
+.barin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.binfo{font-size:13px;color:var(--sub);flex:1;line-height:1.4}
+.binfo b{color:var(--gold);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.confirm{background:var(--gold);color:#0b121c;border:none;border-radius:9px;font-size:15px;font-weight:600;padding:12px 20px;white-space:nowrap}
+.confirm:active{background:#7aa0c9}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(6,9,14,.96);overflow-y:auto;padding:26px 16px calc(40px + env(safe-area-inset-bottom));display:none}
+.sheet.show{display:block}
+.sheetin{max-width:760px;margin:0 auto}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sh h2{font-size:21px;margin:0;font-weight:600;letter-spacing:.1em}
+.sh span{font-size:13px;color:var(--sub)}
+.hint{font-size:13px;color:var(--sub);line-height:1.75;margin:0 0 18px}
+.hint b{color:var(--gold);font-weight:500}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.box h3{font-size:13px;color:var(--sub);font-weight:500;margin:0 0 8px;letter-spacing:.06em}
+.code{width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold);background:#0d121b;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:54px;resize:vertical;outline:none}
+.list{width:100%;font:13px/1.7 -apple-system,"PingFang SC",sans-serif;color:var(--txt);background:#0d121b;border:1px solid var(--line);border-radius:8px;padding:10px;min-height:180px;resize:vertical;outline:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.foot{font-size:12px;color:var(--sub);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>轴 · <span>西方选题</span></h1>
+  <p class="lead">对照轴右半边。10 个时期 ×5 条 + 备选池 6 条，共 56 张卡，全部中文表述，拉丁／希腊／英／法／德原文附在出处里备核。<b>点上即选中，可多选、可取消</b>；★ 是首推。底部打勾生成短码，粘回对话发我即可。左半边中国仍用暖金那张，两页分开勾、最后合轴。</p>
+</header>
+
+<div class="tools">
+  <button class="gold" id="btnRec">全选推荐</button>
+  <button id="btnClear">清空</button>
+  <label class="mode"><input type="checkbox" id="single"> 每组只留 1 条</label>
+</div>
+
+<div id="groups"></div>
+
+<div class="free">
+  <label for="free">想换掉哪条、想加哪条，写在这里（会一起附进结果）</label>
+  <textarea id="free" placeholder="例：罗马去掉莎士比亚那条；当代补「推倒这堵墙」；左右对照时 1776 对 1789"></textarea>
+</div>
+</div>
+
+<div class="bar"><div class="barin">
+  <div class="binfo">已选 <b id="cnt">0</b> 条 · <span id="gcnt">0</span>/<span id="gtotal">11</span> 组</div>
+  <button class="confirm" id="btnOK">确认选择 ✓</button>
+</div></div>
+
+<div class="sheet" id="sheet"><div class="sheetin">
+  <div class="sh"><h2>选择结果</h2><span id="shSub"></span></div>
+  <p class="hint">把下面的 <b>短码</b> 复制、粘回对话发我即可；想看清楚就复制清单。页面不会自动发给我，<b>需要你粘一下</b>。</p>
+  <div class="box"><h3>短码（推荐，最省事）</h3><textarea class="code" id="outCode" readonly></textarea></div>
+  <div class="box"><h3>可读清单</h3><textarea class="list" id="outList" readonly></textarea></div>
+  <div class="row">
+    <button class="gold" id="cpCode">复制短码</button>
+    <button id="cpList">复制清单</button>
+    <button id="dl">下载 .txt</button>
+    <button id="back">返回修改</button>
+  </div>
+  <p class="foot">选择已存在本机，刷新页面不会丢。改主意随时回来重勾。</p>
+</div></div>
+
+<script>
+const L={insc:"铭文",hist:"史传载语",law:"律令",doc:"官文书",topic:"史题",speech:"演说",real:"实物",obj:"时人私记",drama:"戏剧·非实录",late:"后出传说",doubt:"署名存疑",slogan:"口号",treaty:"条约文本",book:"文献"};
+const D=[
+{k:"WA",name:"古希腊",note:"前 776 年首届奥林匹亚竞技会为传统纪年；本组按事件落轴，不写推定年。",items:[
+ {y:"前480",e:"温泉关，三百斯巴达人",q:"过客啊，请告诉斯巴达人，我们长眠于此，遵从了他们的律令",s:"希罗多德《历史》7.228 所录铭文；史传载铭，非原石拓本",l:"insc",star:1},
+ {y:"前431",e:"伯里克利葬礼演说",q:"我们之所以被称为民主政治，因为政权在多数人手里，而非少数人手里",s:"修昔底德《伯罗奔尼撒战争史》2.37；史家重构之辞，修昔底德自言演说为其拟作",l:"hist"},
+ {y:"德尔斐",e:"阿波罗神庙箴言",q:"认识你自己",s:"希腊文 γνῶθι σαυτόν；柏拉图《普罗泰戈拉》343a-b 记七贤奉献，保萨尼阿斯《希腊志》10.24.1 载",l:"insc"},
+ {y:"前399",e:"苏格拉底受审",q:"未经省察的人生不值得过",s:"柏拉图《申辩篇》38a；弟子记言，非庭审笔录",l:"hist"},
+ {y:"前490",e:"马拉松报捷",q:"欢喜吧，我们胜利了",s:"斐迪庇第斯传语；希罗多德《历史》未载此句，普鲁塔克晚出，标后出传说",l:"late"}]},
+{k:"WB",name:"罗马",note:"「476」不写「帝国灭亡」，只作本段末端；查士丁尼《民法大全》跨到 6 世纪，仍归罗马法一线。",items:[
+ {y:"前49-1-10",e:"凯撒渡卢比孔",q:"骰子已掷",s:"拉丁 iacta alea est；苏维托尼乌斯《十二凯撒传·神化的尤利乌斯》33；普鲁塔克《庞培传》60.2 另作希腊语 Ἀνερρίφθω κύβος，两说并列",l:"hist",star:1},
+ {y:"前47",e:"泽拉之战，五日出捷报",q:"我来，我见，我征服",s:"拉丁 Veni, vidi, vici；普鲁塔克《凯撒传》以希腊语记，苏维托尼乌斯记其铭于凯旋战车",l:"hist"},
+ {y:"前44-3-15",e:"凯撒遇刺",q:"还有你吗，布鲁图？",s:"Et tu, Brute?；莎士比亚《尤利乌斯·凯撒》3.1，戏剧台词，非史实；苏维托尼乌斯另记希腊语 καὶ σὺ, τέκνον",l:"drama"},
+ {y:"前19",e:"维吉尔《埃涅阿斯纪》成书",q:"罗马人，记住以治权统辖万民",s:"tu regere imperio populos, Romane, memento；《埃涅阿斯纪》6.851–853，下接「宽宥臣服者，制服倨傲者」",l:"book"},
+ {y:"529–534",e:"查士丁尼《民法大全》编纂",q:"正义是给予每个人其应得之物的恒定而持久的意志",s:"《法学总论》1.1 序／《学说汇纂》1.1.10，乌尔比安语",l:"law"}]},
+{k:"WC",name:"中世纪",note:"1215 大宪章当年即被教皇宣告无效，后世反复重颁才成为传统；不写成「一次确立宪政」。",items:[
+ {y:"1215-6-15",e:"《大宪章》第39条",q:"任何自由人，如未经其同等地位之人依法裁判，皆不得被逮捕、监禁、没收财产",s:"1215《自由大宪章》第39条，律令；第12条税收法定、第45条法官须知法。1215-8-24 教皇宣布无效",l:"law",star:1},
+ {y:"800-12-25",e:"查理曼在罗马加冕",q:"罗马人的皇帝",s:"《法兰克王家年代记》；史题，加冕称号当时作 Imperator Romanorum",l:"topic"},
+ {y:"1066",e:"黑斯廷斯之战",q:"此处哈罗德王阵亡",s:"Hic Harold Rex interfectus est；贝叶挂毯拉丁题铭，织物铭文，非编年史原文",l:"insc"},
+ {y:"1381",e:"瓦特·泰勒起义",q:"亚当耕耘、夏娃纺织之时，谁是绅士？",s:"When Adam delved and Eve span, Who was then the gentleman?；约翰·鲍尔布道词，编年史所录民谣",l:"slogan"},
+ {y:"约1450",e:"古腾堡活字印刷",q:"太初有道",s:"In principio erat Verbum；《约翰福音》1:1，42 行圣经印本卷首，实物",l:"real"}]},
+{k:"WD",name:"文艺复兴 · 宗教改革 · 科学革命",note:"「Here I stand」「E pur si muove」都是晚出追记，前者不采用，后者标存疑。",items:[
+ {y:"1517-10-31",e:"路德《九十五条论纲》",q:"我主耶稣基督说「你们应当悔改」，是要信徒一生都悔改",s:"论纲第1条；「Here I stand, I can do no other」为梅兰希顿一系晚出追记，不采用",l:"doc",star:1},
+ {y:"1620-11-11",e:"《五月花号公约》签署",q:"我们彼此在上帝面前庄严订立盟约，组成一个公民政治实体",s:"1620《五月花号公约》原文，官文书；威廉·布拉德福德《普利茅斯拓殖记》录全文",l:"doc"},
+ {y:"1637",e:"笛卡尔《谈谈方法》",q:"我思故我在",s:"法文 Je pense, donc je suis，1637 第四部分首见；拉丁 Cogito ergo sum 见 1644《哲学原理》",l:"book"},
+ {y:"1675-2-5",e:"牛顿致胡克信",q:"如果说我看得比别人更远，那是因为站在巨人的肩膀上",s:"1675 书信，早于 1687《自然哲学的数学原理》；常被误系于《原理》",l:"obj"},
+ {y:"1633",e:"伽利略受审",q:"但它还是在动",s:"E pur si muove；18 世纪后出传说，最早见于 1757 年后文献，非宗教法庭庭审记录",l:"late"}]},
+{k:"WE",name:"启蒙与理性",note:"",items:[
+ {y:"1784",e:"康德《答「何谓启蒙」之问》",q:"要有勇气使用你自己的理智！",s:"Sapere aude；1784《柏林月刊》12 月号；同文定义「启蒙就是人从咎由自取的不成熟状态走出」",l:"book",star:1},
+ {y:"1762",e:"卢梭《社会契约论》",q:"人生而自由，却无往不在枷锁之中",s:"1762 卷一第一章开篇；法文 L'homme est né libre, et partout il est dans les fers",l:"book"},
+ {y:"1689",e:"英国《权利法案》",q:"未经议会同意，国王不得废止法律、不得征税",s:"1689 Bill of Rights，官文书；与 1628《权利请愿书》一脉",l:"law"},
+ {y:"1748",e:"孟德斯鸠《论法的精神》",q:"一切有权力的人都容易滥用权力",s:"卷十一第四章，通行中译；法文 tout homme qui a du pouvoir est porté à en abuser",l:"book"},
+ {y:"1776",e:"亚当·斯密《国富论》",q:"被一只看不见的手引导",s:"卷四第二章；led by an invisible hand，与《独立宣言》同年",l:"book"}]},
+{k:"WF",name:"革命时代 1776—1815",note:"你点名夸过的两句都在这里：「人人生而平等」与「人生来而且始终是自由的」。",items:[
+ {y:"1776-7-4",e:"美国《独立宣言》",q:"我们认为这些真理是不言而喻的：人人生而平等",s:"all men are created equal；须注明当时「人」不含妇女、奴隶、无产者与殖民地人口，1787 宪法仍保留奴隶制条款",l:"doc",star:1},
+ {y:"1789-8-26",e:"法国《人权与公民权宣言》",q:"人生来而且始终是自由的，在权利上一律平等",s:"第1条；法文 Les hommes naissent et demeurent libres et égaux en droits；宪法委员会官方文本",l:"doc"},
+ {y:"1791",e:"德古热《女权宣言》",q:"妇女生来自由，与男子权利平等",s:"《妇女与女性公民权利宣言》第1条，对 1789 宣言的补正；德古热 1793 年被处决",l:"doc"},
+ {y:"1804",e:"《拿破仑法典》颁布",q:"所有权是对物绝对地使用、收益与处分的权利",s:"第544条，Légifrance 法文；但受「法律与规章禁止的使用」限制，非无限制",l:"law"},
+ {y:"1792-9-20",e:"瓦尔密战役",q:"从此地和此时刻，世界史的一个新纪元开始了",s:"歌德随军日记《随军征法记》所记私语，时人私记，非战报",l:"obj"}]},
+{k:"WG",name:"19 世纪",note:"",items:[
+ {y:"1848-2",e:"《共产党宣言》在伦敦出版",q:"全世界无产者，联合起来！",s:"德文 Proletarier aller Länder, vereinigt euch!；1847-6 共产主义者同盟章程已用作口号，1848 写入宣言结尾；中文曾有无产者／劳动者译法之争",l:"book",star:1},
+ {y:"1859",e:"达尔文《物种起源》",q:"从如此简单的开端，演化出最美丽、最奇妙的无尽形态",s:"结句；There is grandeur in this view of life…",l:"book"},
+ {y:"1863-11-19",e:"林肯葛底斯堡演说",q:"民有、民治、民享之政府永不消亡",s:"government of the people, by the people, for the people, shall not perish from the earth；全文仅 272 词",l:"speech"},
+ {y:"1871",e:"巴黎公社／《国际歌》",q:"这是最后的斗争，团结起来到明天",s:"欧仁·鲍狄埃 1871 年 6 月作诗，1888 皮埃尔·狄盖特谱曲；诗先于曲",l:"slogan"},
+ {y:"1886",e:"芝加哥干草市场，八小时制运动",q:"八小时工作，八小时休息，八小时归我们自己",s:"1886 劳工口号；1889 第二国际将 5 月 1 日定为国际劳动节",l:"slogan"}]},
+{k:"WH",name:"一战 · 战间",note:"1917 俄国革命属欧亚交汇，可与俄罗斯册同年并读。",items:[
+ {y:"1914-8-3",e:"一战前夜，伦敦",q:"全欧洲的灯正在熄灭，我们此生不会看到它们重新点亮",s:"英外相爱德华·格雷；回忆录《二十五年》1925 所记傍晚私语，非公文、非当日记录",l:"obj",star:1},
+ {y:"1919-6-28",e:"凡尔赛条约",q:"德国及其盟国接受其因侵略所造成一切损失与损害的责任",s:"第231条（战争罪责条款），条约文本；美国国务院 FRUS 原档",l:"treaty"},
+ {y:"1933-3-4",e:"罗斯福首次就职",q:"我们唯一该惧怕的是惧怕本身",s:"the only thing we have to fear is fear itself；首次就职演说，大萧条中",l:"speech"},
+ {y:"1917",e:"俄国革命",q:"和平、土地、面包",s:"1917 口号，欧亚交汇；与俄罗斯册同年并读，不作东西方判词",l:"slogan"},
+ {y:"1938-9-30",e:"慕尼黑协定后",q:"这是我们时代的和平",s:"Peace for our time；张伯伦返抵伦敦机场宣言，次年即成后见之明",l:"speech"}]},
+{k:"WI",name:"二战 · 战后重建",note:"戴高乐两句分属广播与海报，不合并；1948 宣言写明中国代表参与起草。",items:[
+ {y:"1940-6-4",e:"敦刻尔克撤退结束后，下院演说",q:"我们将在海滩战斗……我们绝不投降",s:"we shall fight on the beaches… we shall never surrender；丘吉尔 1940-6-4 下院，同场称撤退为「救援奇迹」",l:"speech",star:1},
+ {y:"1940-6-18",e:"戴高乐伦敦 BBC 广播",q:"法国抵抗的火焰不应熄灭，也绝不会熄灭",s:"广播末句；常引的「法国输掉了一场战役，但没有输掉战争」出自同月伦敦海报《告全体法国人》，两份文本分开",l:"speech"},
+ {y:"1945-6-26",e:"《联合国宪章》旧金山签署",q:"我联合国人民",s:"We the peoples of the United Nations；宪章序言首句，50 国签署，波兰后补签",l:"treaty"},
+ {y:"1948-12-10",e:"《世界人权宣言》通过",q:"人人生而自由，在尊严和权利上一律平等",s:"第1条；巴黎联大第217A(III)号决议，48 票赞成、0 反对、8 弃权；中国代表张彭春任人权委员会副主席，参与起草并推动去掉「上帝」「自然法」等西方中心表述",l:"treaty"},
+ {y:"1950-5-9",e:"舒曼宣言",q:"欧洲不会一蹴而就，也不会按一个整体方案建成；它将通过先造成事实团结的具体成就而建成",s:"法国外长罗贝尔·舒曼声明；法文 L'Europe ne se fera pas d'un coup…，欧洲煤钢共同体起点，5 月 9 日后为欧洲日",l:"doc"}]},
+{k:"WJ",name:"当代 1961—2026",note:"只收已公布的成文文献与可核演说；2022 年后的冲突不进这条文明轴。",items:[
+ {y:"1963-8-28",e:"华盛顿大游行，林肯纪念堂",q:"我有一个梦想",s:"I have a dream；马丁·路德·金 1963-8-28 演说，同篇回扣 1776「人人生而平等」",l:"speech",star:1},
+ {y:"1961-1-20",e:"肯尼迪就职",q:"不要问你的国家能为你做什么，问你能为你的国家做什么",s:"ask not what your country can do for you；1961 就职演说",l:"speech"},
+ {y:"1969-7-20",e:"阿波罗 11 号登月",q:"这是一个人的一小步，却是人类的一大步",s:"one small step for [a] man, one giant leap for mankind；阿姆斯特朗；录音中 a 是否发出有争议，NASA 转录加方括号",l:"speech"},
+ {y:"1989-11-9",e:"柏林墙倒塌",q:"我们是人民",s:"Wir sind das Volk；莱比锡周一示威口号，非官方公告；同日边境开放源于沙博夫斯基记者会口误",l:"slogan"},
+ {y:"2015-12-12",e:"《巴黎协定》通过",q:"把全球平均气温升幅控制在工业化前水平以上低于 2℃ 之内",s:"第2条第1(a)款，条约文本；并努力限制在 1.5℃ 以内",l:"treaty"}]},
+{k:"WX",name:"备选池",note:"上轮提到、没放进正表的几条，也可以勾。",items:[
+ {y:"前23",e:"贺拉斯《颂歌集》",q:"我不会全然死去",s:"Non omnis moriar；《颂歌集》3.30，本人诗作",l:"book"},
+ {y:"1940-8-20",e:"不列颠之战，下院演说",q:"从未有如此多的人，受惠于如此少的人",s:"Never was so much owed by so many to so few；丘吉尔 1940-8-20",l:"speech"},
+ {y:"1963-6-26",e:"肯尼迪西柏林演讲",q:"我是柏林人",s:"Ich bin ein Berliner；1963-6-26 舍讷贝格市政厅前，冷战标志性演说",l:"speech"},
+ {y:"1987-6-12",e:"里根勃兰登堡门演说",q:"推倒这堵墙！",s:"Tear down this wall!；1987-6-12，当时争议很大，两年后墙倒",l:"speech"},
+ {y:"2008",e:"奥巴马竞选",q:"是的，我们能",s:"Yes we can；2008 竞选口号，源自加州农场工人运动 Sí se puede",l:"slogan"},
+ {y:"2016",e:"英国脱欧公投",q:"夺回控制权",s:"Take back control；2016-6-23 公投，51.89% 对 48.11%；口号非官方计票文本",l:"slogan"}]}
+];
+const KEY='axis_west_pick_v1';
+let state={sel:{},single:false,free:''};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.sel)state=Object.assign(state,o)}catch(e){}
+const byKey={};D.forEach(g=>byKey[g.k]=g);
+function render(){
+  const host=document.getElementById('groups');host.innerHTML='';
+  D.forEach(g=>{
+    const sec=document.createElement('section');sec.className='group';
+    const picked=(state.sel[g.k]||[]).length;
+    sec.innerHTML=`<div class="ghead"><span class="gname">${g.name}</span><span class="gcount" data-c="${g.k}">${picked}/${g.items.length}</span></div>`
+      +(g.note?`<p class="gnote">${g.note}</p>`:'');
+    g.items.forEach((it,i)=>{
+      const on=(state.sel[g.k]||[]).includes(i+1);
+      const lab=document.createElement('label');lab.className='item'+(on?' on':'');
+      lab.innerHTML=`<input type="checkbox" data-k="${g.k}" data-i="${i+1}" ${on?'checked':''}>`
+        +`<div class="itop"><span class="yr">${it.y}</span><span class="ev">${it.e}</span>${it.star?'<span class="star">★ 推荐</span>':''}</div>`
+        +`<div class="q">「${it.q}」</div>`
+        +`<div class="src"><span class="chip">${L[it.l]||''}</span>${it.s}</div>`;
+      sec.appendChild(lab);
+    });
+    host.appendChild(sec);
+  });
+  document.getElementById('single').checked=!!state.single;
+  document.getElementById('free').value=state.free||'';
+  count();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function count(){
+  let n=0,gs=0;
+  D.forEach(g=>{const a=state.sel[g.k]||[];n+=a.length;if(a.length)gs++;
+    const c=document.querySelector(`[data-c="${g.k}"]`);if(c)c.textContent=a.length+'/'+g.items.length;});
+  document.getElementById('cnt').textContent=n;
+  document.getElementById('gcnt').textContent=gs;
+  document.getElementById('gtotal').textContent=D.length;
+}
+render();
+document.getElementById('groups').addEventListener('change',e=>{
+  const t=e.target;if(t.type!=='checkbox')return;
+  const k=t.dataset.k,i=+t.dataset.i;let a=state.sel[k]||[];
+  if(state.single){a=t.checked?[i]:[];document.querySelectorAll(`input[data-k="${k}"]`).forEach(x=>{x.checked=(+x.dataset.i===i)&&t.checked});}
+  else{a=t.checked?[...new Set([...a,i])].sort((x,y)=>x-y):a.filter(x=>x!==i);}
+  state.sel[k]=a;save();render();
+});
+document.getElementById('single').addEventListener('change',e=>{
+  state.single=e.target.checked;
+  if(state.single){Object.keys(state.sel).forEach(k=>{if(state.sel[k].length>1)state.sel[k]=[state.sel[k][0]]});}
+  save();render();
+});
+document.getElementById('btnRec').onclick=()=>{
+  D.forEach(g=>{const a=[];g.items.forEach((x,i)=>{if(x.star)a.push(i+1)});if(a.length)state.sel[g.k]=a});
+  save();render();
+};
+document.getElementById('btnClear').onclick=()=>{state.sel={};save();render()};
+document.getElementById('free').addEventListener('input',e=>{state.free=e.target.value;save()});
+function build(){
+  let n=0,gs=0;const codes=[],lines=[];
+  D.forEach(g=>{
+    const a=(state.sel[g.k]||[]).slice().sort((x,y)=>x-y);if(!a.length)return;
+    gs++;n+=a.length;codes.push(g.k+':'+a.join(','));
+    lines.push('【'+g.name+'】');
+    a.forEach(i=>{const it=g.items[i-1];lines.push('  · '+it.y+' '+it.e);lines.push('    「'+it.q+'」— '+it.s+'（'+(L[it.l]||'')+'）')});
+    lines.push('');
+  });
+  const code=codes.join(' | ')||'（未选）';
+  const list=lines.join('\n')+`共 ${gs} 组 / ${n} 条`+(state.single?'（每组只留 1 条）':'')
+    +(state.free&&state.free.trim()?'\n\n补充：\n'+state.free.trim():'')+'\n\n（短码：'+code+'）';
+  return {code,list,n,gs};
+}
+document.getElementById('btnOK').onclick=()=>{
+  const r=build();document.getElementById('outCode').value=r.code;document.getElementById('outList').value=r.list;
+  document.getElementById('shSub').textContent=r.gs+' 组 / '+r.n+' 条';
+  document.getElementById('sheet').classList.add('show');window.scrollTo(0,0);
+};
+document.getElementById('back').onclick=()=>document.getElementById('sheet').classList.remove('show');
+function copy(id){
+  const el=document.getElementById(id);el.removeAttribute('readonly');el.select();el.setSelectionRange(0,99999);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  el.setAttribute('readonly','');if(!ok&&navigator.clipboard){navigator.clipboard.writeText(el.value).catch(()=>{})}
+  const b=id==='outCode'?document.getElementById('cpCode'):document.getElementById('cpList');
+  const t=b.textContent;b.textContent='已复制 ✓';setTimeout(()=>b.textContent=t,1400);
+}
+document.getElementById('cpCode').onclick=()=>copy('outCode');
+document.getElementById('cpList').onclick=()=>copy('outList');
+document.getElementById('dl').onclick=()=>{
+  const r=build();const blob=new Blob([r.list],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='轴_西方选题结果.txt';
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+};
+</script>
+</body>
+</html>
